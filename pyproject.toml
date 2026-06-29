@@ -1,0 +1,64 @@
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "sportygroup-test-automation"
+version = "0.1.0"
+description = "UI and API test automation framework for the Sporty Group QA assignment."
+requires-python = ">=3.12,<4.0"
+authors = [
+    { name = "Serhii Stabrovskyi" }
+]
+dependencies = [
+    "assertpy>=1.1.0,<2.0.0",
+    "jsonschema>=4.24.0,<5.0.0",
+    "pydantic>=2.11.0,<3.0.0",
+    "pydantic-settings>=2.10.0,<3.0.0",
+    "pytest>=8.4.0,<9.0.0",
+    "python-dotenv>=1.1.0,<2.0.0",
+    "requests>=2.32.0,<3.0.0",
+    "selenium>=4.34.0,<5.0.0"
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.0,<0.13.0"
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = [
+    "--strict-config",
+    "--strict-markers",
+    "-ra"
+]
+log_cli = true
+log_cli_level = "INFO"
+log_cli_format = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+log_cli_date_format = "%Y-%m-%d %H:%M:%S"
+markers = [
+    "api: API tests",
+    "ui: UI tests",
+    "smoke: high-value smoke coverage"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["core", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "B",
+    "E",
+    "F",
+    "I",
+    "SIM",
+    "UP"
+]
